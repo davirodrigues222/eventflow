@@ -38,7 +38,7 @@ eventflow/
 | Auth         | JWT (jsonwebtoken + bcryptjs)     |
 | Email        | Resend API                        |
 | Deploy Front | Vercel                            |
-| Deploy Back  | Railway                           |
+| Deploy Back  | Neon                              |
 
 ---
 
