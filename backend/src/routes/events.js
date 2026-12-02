@@ -1,5 +1,6 @@
 const router = require('express').Router();
 const auth = require('../middleware/auth');
+const organizerOnly = auth.requireRole('organizer');
 const {
   getEvents,
   getEventById,
@@ -10,8 +11,8 @@ const {
 
 router.get('/', getEvents);
 router.get('/:id', getEventById);
-router.post('/', auth, createEvent);
-router.put('/:id', auth, updateEvent);
-router.delete('/:id', auth, deleteEvent);
+router.post('/', auth, organizerOnly, createEvent);
+router.put('/:id', auth, organizerOnly, updateEvent);
+router.delete('/:id', auth, organizerOnly, deleteEvent);
 
 module.exports = router;
