@@ -64,6 +64,8 @@ npm run dev            # porta 5173
 
 ## Endpoints da API
 
+No cadastro público, toda conta recebe o papel de participante. O papel de organizador deve ser concedido por um administrador; somente organizadores podem criar, editar ou excluir eventos.
+
 | Método | Rota                     | Auth | Descrição                     |
 |--------|--------------------------|------|-------------------------------|
 | GET    | /api/events              | —    | Listar eventos                |

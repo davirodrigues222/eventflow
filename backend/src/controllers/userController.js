@@ -5,11 +5,11 @@ const pool = require('../db');
 // TODO: replace stubs with real DB queries
 
 exports.register = async (req, res) => {
-  const { name, email, password, role } = req.body;
+  const { name, email, password } = req.body;
   const hash = await bcrypt.hash(password, 10);
   const result = await pool.query(
-    'INSERT INTO user (name, email, password_hash, role) VALUES ($1, $2, $3, $4) RETURNING id, name, email, role'
-   [name, email, hash, role || 'participant']
+    'INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3) RETURNING id, name, email, role',
+    [name, email, hash]
   );
   res.status(201).json({ user: result.rows[0] });
 };
