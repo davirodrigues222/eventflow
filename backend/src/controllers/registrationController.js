@@ -72,7 +72,7 @@ exports.register = async (req, res) => {
     try {
       const resend = new Resend(resendApiKey);
       const emailResult = await resend.emails.send({
-        from: 'EventFlow <noreply@eventflow.com>',
+        from: 'onboarding@resend.dev',
         to: req.user.email,
         subject: 'Inscrição confirmada!',
         html: '<p>Sua inscrição no evento foi confirmada. Aproveite!</p>',
