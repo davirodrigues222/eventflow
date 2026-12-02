@@ -1,25 +1,39 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import api from '../services/api';
+import api, { errorMessage } from '../services/api';
+import { formatDate, formatPrice } from '../utils/format';
 
 export default function Home() {
   const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    api.get('/events').then(res => setEvents(res.data.events));
+    api.get('/events')
+      .then(res => setEvents(res.data.events))
+      .catch(err => setError(errorMessage(err, 'Não foi possível carregar os eventos.')))
+      .finally(() => setLoading(false));
   }, []);
 
   return (
-    <div>
-      <h1>Eventos e Shows</h1>
+    <div className="container">
+      <h1>Eventos e shows</h1>
+      {loading && <p className="muted">Carregando eventos…</p>}
+      {error && <p className="alert" role="alert">{error}</p>}
+      {!loading && !error && events.length === 0 && (
+        <p className="muted">Nenhum evento publicado ainda.</p>
+      )}
       <div className="events-grid">
         {events.map(event => (
-          <Link key={event.id} to={`/events/${event.id}`}>
-            <div className="event-card">
+          <Link key={event.id} to={`/events/${event.id}`} className="ticket">
+            <div className="ticket-main">
               <h2>{event.title}</h2>
-              <p>{event.date}</p>
-              <p>{event.location}</p>
-              <span>R$ {event.price}</span>
+              <p>{formatDate(event.date)}</p>
+              <p className="muted">{event.location}</p>
+            </div>
+            <div className="ticket-stub">
+              <strong>{formatPrice(event.price)}</strong>
+              <span>{event.seats_available > 0 ? `${event.seats_available} vagas` : 'Esgotado'}</span>
             </div>
           </Link>
         ))}

@@ -10,4 +10,20 @@ api.interceptors.request.use(config => {
   return config;
 });
 
+// Token expirado/inválido: limpa a sessão e manda para o login
+api.interceptors.response.use(
+  res => res,
+  err => {
+    const isLoginCall = err.config?.url?.includes('/users/login');
+    if (err.response?.status === 401 && !isLoginCall && localStorage.getItem('token')) {
+      localStorage.removeItem('token');
+      window.location.href = '/login';
+    }
+    return Promise.reject(err);
+  }
+);
+
+export const errorMessage = (err, fallback = 'Algo deu errado. Tente novamente.') =>
+  err.response?.data?.error || fallback;
+
 export default api;
